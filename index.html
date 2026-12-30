@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小红书内容与私信转化复盘 · 敏思悦动 · 张芯语</title>
+<meta name="description" content="公考培训账号小红书运营复盘：13 篇原创图文、7,960 阅读、70 次私信咨询、42 人留资（60.0%）、12 人下载（17.1%）。含转化漏斗、数据透视、情景测算与话术 SOP。">
+<meta name="theme-color" content="#0B0E12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23F25C7A%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Arial,sans-serif%27 font-weight=%27800%27 font-size=%2714%27 fill=%27%23111%27 text-anchor=%27middle%27%3EX%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#0B0E12; --panel:#11161C; --panel-2:#151B23; --line:#1F2731; --line-2:#2A3441;
+  --text:#E8EDF3; --text-2:#C3CCD8; --muted:#7E8A99;
+  --accent:#FF5A78; --green:#3FB68B; --amber:#F2A03D; --blue:#5B8DEF; --red:#E2614D;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --sans:"Inter","Noto Sans SC","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input,select{font-family:inherit;font-size:inherit}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#111}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#2A3441;border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:#3A4758}
+::-webkit-scrollbar-track{background:transparent}
+
+.app{height:100vh;display:flex;flex-direction:column;min-width:0}
+.topbar{height:54px;flex:0 0 54px;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid var(--line);background:#0E1217}
+.brand{display:flex;align-items:center;gap:10px;min-width:max-content}
+.brand-mark{width:28px;height:28px;border-radius:6px;background:var(--accent);color:#1a0a0e;font-weight:800;display:grid;place-items:center;font-size:11px;letter-spacing:.02em}
+.brand-txt b{display:block;font-size:14px;font-weight:700;letter-spacing:.01em;line-height:1.25}
+.brand-txt span{display:block;font-size:10.5px;color:var(--muted);line-height:1.3}
+.tabs{display:flex;height:100%;align-items:stretch;overflow-x:auto;scrollbar-width:none;margin-left:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:none;border:none;color:var(--muted);padding:0 13px;cursor:pointer;position:relative;white-space:nowrap;font-size:13px}
+.tabs button:hover{color:var(--text)}
+.tabs button.on{color:var(--text);font-weight:600}
+.tabs button.on::after{content:"";position:absolute;left:13px;right:13px;bottom:-1px;height:2px;background:var(--accent)}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.ghost-btn{background:transparent;border:1px solid var(--line-2);color:var(--text-2);font-size:12px;padding:4px 10px;border-radius:5px;cursor:pointer;line-height:1.5;display:inline-flex;align-items:center;gap:4px}
+.ghost-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+.main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:none;flex-direction:column;gap:12px;padding:14px 20px 10px;min-height:0;min-width:0;overflow:auto}
+.view.on{display:flex}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0;min-height:0;display:flex;flex-direction:column}
+.card-h{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.card-h h3{margin:0;font-size:13px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.card-h span{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{font-size:10.5px;color:var(--muted);margin-top:auto;padding-top:6px}
+
+/* KPIs */
+.kpis{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 14px;display:flex;flex-direction:column;gap:1px;min-width:0;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.85}
+.kpi.g::before{background:var(--green)} .kpi.a::before{background:var(--amber)} .kpi.b::before{background:var(--blue)}
+.k-l{font-size:11px;color:var(--muted);line-height:1.5}
+.k-v{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2;font-family:var(--mono)}
+.k-v small{font-size:11px;font-weight:500;color:var(--muted);margin-left:4px;letter-spacing:0}
+.k-v.acc{color:var(--accent)} .k-v.gr{color:var(--green)} .k-v.am{color:var(--amber)} .k-v.bl{color:var(--blue)}
+.k-s{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* overview */
+.ov-mid{flex:1.2 1 0;display:grid;grid-template-columns:1.05fr 1.45fr 1fr;gap:12px;min-height:210px}
+.ov-bot{flex:1 1 0;display:grid;grid-template-columns:1.35fr 1fr;gap:12px;min-height:170px}
+
+/* funnel mini */
+.fn{display:flex;flex-direction:column;gap:6px;flex:1;justify-content:center}
+.fn-row{display:grid;grid-template-columns:56px 1fr 66px;align-items:center;gap:8px}
+.fn-row .fn-l{font-size:11.5px;color:var(--text-2)}
+.fn-row .fn-bar{height:24px;border-radius:4px;background:linear-gradient(90deg,rgba(255,90,120,.85),rgba(255,90,120,.45));display:flex;align-items:center;padding:0 8px;font-family:var(--mono);font-weight:600;font-size:13px;color:#fff;min-width:34px}
+.fn-row .fn-bar.c2{background:linear-gradient(90deg,rgba(242,160,61,.85),rgba(242,160,61,.45));color:#1b1304}
+.fn-row .fn-bar.c3{background:linear-gradient(90deg,rgba(63,182,139,.85),rgba(63,182,139,.45));color:#07160f}
+.fn-row .fn-p{font-size:11px;color:var(--muted);font-family:var(--mono);text-align:right}
+.fn-gap{font-size:10px;color:var(--muted);padding-left:64px;margin-top:-2px;margin-bottom:2px;font-family:var(--mono)}
+
+/* findings */
+.find{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center}
+.find li{display:flex;gap:8px;font-size:12px;color:var(--text-2);line-height:1.6}
+.find li b{flex:0 0 auto;font-family:var(--mono);font-size:10px;color:var(--accent);border:1px solid rgba(255,90,120,.4);border-radius:3px;padding:0 4px;height:16px;line-height:15px;margin-top:2px}
+.find li em{font-style:normal;color:var(--text);font-weight:600}
+.find li .hi{color:var(--amber);font-family:var(--mono);font-weight:600}
+
+/* top3 list */
+.t3{display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center}
+.t3-row{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:center}
+.t3-row .rk{font-family:var(--mono);color:var(--accent);font-size:11px}
+.t3-row .tt{font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t3-row .tt small{display:block;font-size:10px;color:var(--muted)}
+.t3-row .vv{font-family:var(--mono);font-size:12.5px;color:var(--text-2)}
+.t3-row .vv b{color:var(--text)}
+
+/* toolbar & grid table */
+.toolbar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.toolbar input[type=text],.toolbar select{background:var(--panel);border:1px solid var(--line-2);border-radius:5px;color:var(--text);padding:5px 9px;outline:none;min-width:150px}
+.toolbar input[type=text]{min-width:240px}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--accent)}
+.toolbar .lbl{font-size:11px;color:var(--muted)}
+.tool-count{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:auto}
+.tbl-wrap{flex:1;min-height:0;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+table.grid{width:100%;border-collapse:collapse;font-size:12px}
+table.grid th{position:sticky;top:0;background:#0F141A;text-align:left;font-weight:600;font-size:11px;color:var(--text-2);padding:8px 9px;border-bottom:1px solid var(--line-2);white-space:nowrap;cursor:pointer;user-select:none;z-index:2}
+table.grid th i{display:block;font-style:normal;font-family:var(--mono);font-size:9px;color:var(--muted);font-weight:400;line-height:1.15}
+table.grid th.sorted{color:var(--accent)}
+table.grid td{padding:7px 9px;border-bottom:1px solid var(--line);color:var(--text-2);white-space:nowrap;vertical-align:middle}
+table.grid tbody tr:hover td{background:rgba(255,255,255,.025)}
+table.grid td.ttl{white-space:normal;min-width:230px;color:var(--text);line-height:1.45}
+table.grid tfoot td{position:sticky;bottom:0;background:#0F141A;border-top:1px solid var(--line-2);border-bottom:none;color:var(--text);font-weight:600;font-family:var(--mono);font-size:12px;z-index:1}
+td.num,th.num{text-align:right;font-family:var(--mono);font-size:12px}
+.pill{display:inline-block;padding:1px 6px;border-radius:10px;font-size:10.5px;border:1px solid var(--line-2);color:var(--text-2);line-height:1.5}
+.pill.pk{color:var(--accent);border-color:rgba(255,90,120,.45);background:rgba(255,90,120,.08)}
+.pill.bl{color:var(--blue);border-color:rgba(91,141,239,.45);background:rgba(91,141,239,.08)}
+.pill.gr{color:var(--green);border-color:rgba(63,182,139,.45);background:rgba(63,182,139,.08)}
+.pill.am{color:var(--amber);border-color:rgba(242,160,61,.45);background:rgba(242,160,61,.08)}
+
+/* funnel view */
+.fv-grid{flex:1;display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1.5fr 1fr;gap:12px;min-height:0}
+.fv-big{grid-row:1 / 3}
+.big-fn{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
+.bf-row{display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:center}
+.bf-l{font-size:12px;color:var(--text-2);text-align:right}
+.bf-l small{display:block;font-size:10px;color:var(--muted);font-family:var(--mono)}
+.bf-bar{height:38px;border-radius:5px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-family:var(--mono);color:#fff;min-width:120px}
+.bf-bar b{font-size:16px;font-weight:700}
+.bf-bar span{font-size:11px;opacity:.85}
+.bf-note{font-size:10.5px;color:var(--muted);padding-left:84px;font-family:var(--mono);margin-top:-4px}
+.sim-grid{display:grid;grid-template-columns:1fr;gap:9px;flex:1;justify-content:center}
+.sim-row{display:grid;grid-template-columns:118px 1fr 64px;gap:8px;align-items:center}
+.sim-row label{font-size:11.5px;color:var(--text-2)}
+.sim-row input[type=range]{width:100%;accent-color:var(--accent)}
+.sim-row output{font-family:var(--mono);font-size:12px;color:var(--text);text-align:right}
+.sim-out{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.sim-box{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+.sim-box span{display:block;font-size:10px;color:var(--muted)}
+.sim-box b{font-family:var(--mono);font-size:18px;font-weight:700}
+.sim-box b.up{color:var(--green)}
+
+/* pivot */
+.pv-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:6px;overflow:hidden}
+.seg button{background:transparent;border:none;color:var(--muted);padding:5px 12px;cursor:pointer;font-size:12px;border-right:1px solid var(--line-2)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:rgba(255,90,120,.14);color:var(--accent);font-weight:600}
+.pv-grid{flex:1;display:grid;grid-template-columns:1.55fr 1fr;gap:12px;min-height:0}
+table.pivot{width:100%;border-collapse:collapse;font-size:12px}
+table.pivot th{background:#0F141A;padding:8px 10px;text-align:right;font-size:11px;color:var(--text-2);border-bottom:1px solid var(--line-2);white-space:nowrap;font-weight:600}
+table.pivot th:first-child{text-align:left}
+table.pivot td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);font-size:12px;color:var(--text-2);white-space:nowrap}
+table.pivot td:first-child{text-align:left;font-family:var(--sans);color:var(--text);font-weight:500}
+table.pivot tr.total td{color:var(--accent);font-weight:600;border-top:1px solid var(--line-2);background:rgba(255,90,120,.04)}
+table.pivot td.hl{color:var(--text);font-weight:600}
+.matrix{width:100%;border-collapse:separate;border-spacing:3px;font-size:11px}
+.matrix th{font-size:10.5px;color:var(--muted);font-weight:500;padding:3px;text-align:center}
+.matrix th.rw{text-align:left;white-space:nowrap;color:var(--text-2)}
+.matrix td{text-align:center;padding:7px 4px;border-radius:4px;font-family:var(--mono);color:var(--text);font-weight:600}
+
+/* SOP view */
+.sop-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;min-height:0}
+.sop-card{overflow:auto}
+.formula{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--text-2);margin:2px 0 8px}
+.formula b{background:rgba(255,90,120,.12);border:1px solid rgba(255,90,120,.4);color:var(--text);padding:2px 8px;border-radius:4px;font-weight:600}
+.formula i{font-style:normal;color:var(--muted)}
+.formula em{font-style:normal;color:var(--muted);font-family:var(--mono);font-size:11px}
+.ex{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.ex li{font-size:11.5px;color:var(--text-2);display:flex;gap:6px;line-height:1.55}
+.ex li::before{content:"›";color:var(--accent)}
+.ex li b{color:var(--text);font-weight:600;font-family:var(--mono);margin-left:4px}
+.rtext{white-space:pre-wrap;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:var(--text-2);background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:9px 11px;flex:1;overflow:auto}
+.copy-btn{align-self:flex-start;margin-top:6px}
+.cal{display:flex;flex-direction:column;gap:0;flex:1;justify-content:center}
+.cal-row{display:grid;grid-template-columns:78px 1fr 76px;gap:8px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--line);font-size:11px}
+.cal-row:last-child{border-bottom:none}
+.cal-row .m{color:var(--muted);font-family:var(--mono);font-size:10.5px}
+.cal-row .dots{display:flex;gap:4px;flex-wrap:wrap}
+.cal-row .dots i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:block;opacity:.85}
+.cal-row .cnt{text-align:right;font-family:var(--mono);color:var(--text-2)}
+.klist{margin:0;padding-left:16px;font-size:12px;color:var(--text-2);line-height:1.75}
+.klist li::marker{color:var(--accent)}
+.klist b{color:var(--text)}
+.quote{font-size:11px;color:var(--muted);line-height:1.65;margin-top:8px}
+@media (max-width:1100px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .ov-mid,.ov-bot,.fv-grid,.pv-grid,.sop-grid{grid-template-columns:1fr;grid-template-rows:none}
+  .fv-big{grid-row:auto}
+  body{overflow:auto}
+  .app{height:auto;min-height:100vh}
+  .view{position:static;display:none}
+  .view.on{display:flex}
+  .tbl-wrap{max-height:60vh}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">ZX</span><div class="brand-txt"><b>小红书内容与私信转化复盘</b><span>敏思悦动 · 公考培训账号 · 2026.07–09</span></div></div>
+    <nav class="tabs" id="tabs" aria-label="页面导航">
+      <button type="button" data-view="overview" class="on">总览</button>
+      <button type="button" data-view="data">笔记明细</button>
+      <button type="button" data-view="funnel">转化漏斗</button>
+      <button type="button" data-view="pivot">数据透视</button>
+      <button type="button" data-view="sop">复盘与 SOP</button>
+    </nav>
+    <div class="top-right"><a class="ghost-btn" href="https://zhangxinyu-2026.github.io/">← 作品集</a><span>截至 2026-09</span></div>
+  </header>
+
+  <main class="main">
+    <!-- ===== 总览 ===== -->
+    <section class="view on" id="view-overview">
+      <div class="kpis" id="kpis"></div>
+      <div class="ov-mid">
+        <div class="card">
+          <div class="card-h"><h3>私信转化主干</h3><span>咨询 → 留资 → 下载</span></div>
+          <div class="fn" id="miniFunnel"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>13 篇图文阅读走势</h3><span>按发布日期 · 圆点为单篇阅读</span></div>
+          <div id="trendWrap" style="flex:1;min-height:0"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>内容形式表现</h3><span>总阅读 / 篇均咨询</span></div>
+          <div id="formBars" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:9px"></div>
+        </div>
+      </div>
+      <div class="ov-bot">
+        <div class="card">
+          <div class="card-h"><h3>关键发现</h3><span>从数据到动作</span></div>
+          <ul class="find" id="findings"></ul>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>阅读 Top 3 笔记</h3><span>单篇最高阅读 1,050</span></div>
+          <div class="t3" id="top3"></div>
+        </div>
+      </div>
+      <div class="note">口径：阅读＝笔记后台「小眼睛」数；私信＝首轮开口咨询；留资＝留下联系方式或领取资料人数；下载＝实际领取资料人数。数据为实习期 2 个账号 13 篇图文的脱敏复盘，明细按总量校准重建。</div>
+    </section>
+
+    <!-- ===== 笔记明细 ===== -->
+    <section class="view" id="view-data">
+      <div class="toolbar">
+        <span class="lbl">搜索</span><input type="text" id="q" placeholder="搜标题 / 账号 / 形式…">
+        <span class="lbl">账号</span><select id="fAcct"><option value="">全部</option></select>
+        <span class="lbl">形式</span><select id="fForm"><option value="">全部</option></select>
+        <button type="button" class="ghost-btn" id="resetBtn">重置</button>
+        <span class="tool-count" id="cnt"></span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="grid" id="noteTbl">
+          <thead><tr id="noteHead"></tr></thead>
+          <tbody id="noteBody"></tbody>
+          <tfoot id="noteFoot"></tfoot>
+        </table>
+      </div>
+      <div class="note">点击表头可排序（再点切换升 / 降序）；每列均来自 13 篇图文的逐篇记录。</div>
+    </section>
+
+    <!-- ===== 转化漏斗 ===== -->
+    <section class="view" id="view-funnel">
+      <div class="fv-grid">
+        <div class="card fv-big">
+          <div class="card-h"><h3>五级链路：阅读 → 互动 → 私信 → 留资 → 下载</h3><span>条形宽度已做对数压缩，数字为真实值</span></div>
+          <div class="big-fn" id="bigFunnel"></div>
+          <div class="note">「互动」＝点赞＋收藏＋评论；环节转化率＝相邻下一环节 ÷ 上一环节。</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>两个账号对比</h3><span>公考账号 7 篇 · 面试账号 6 篇</span></div>
+          <div id="acctCompare" style="flex:1;display:flex;flex-direction:column;justify-content:center"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>情景测算</h3><span>拖动滑块 · 实时计算</span></div>
+          <div class="sim-grid">
+            <div class="sim-row"><label>月均私信咨询</label><input type="range" id="s1" min="30" max="150" step="5" value="70"><output id="o1">70</output></div>
+            <div class="sim-row"><label>咨询 → 留资率</label><input type="range" id="s2" min="30" max="90" step="1" value="60"><output id="o2">60%</output></div>
+            <div class="sim-row"><label>留资 → 下载率</label><input type="range" id="s3" min="10" max="70" step="0.1" value="28.6"><output id="o3">28.6%</output></div>
+          </div>
+          <div class="sim-out">
+            <div class="sim-box"><span>留资人数</span><b id="simLeads">42</b></div>
+            <div class="sim-box"><span>下载人数</span><b id="simDl">12</b></div>
+            <div class="sim-box"><span>相对基线 12</span><b id="simUp" class="up">+0</b></div>
+          </div>
+          <div class="note">基线：70 次咨询 · 60.0% 留资率 · 28.6% 下载率 → 12 人下载（整体 17.1%）。若只把「留资 → 下载」提到 45%，同样 70 次咨询可到 <b style="color:var(--green)">19</b> 人下载（+58%）。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 数据透视 ===== -->
+    <section class="view" id="view-pivot">
+      <div class="pv-bar">
+        <span class="lbl" style="font-size:11px;color:var(--muted)">行维度</span>
+        <div class="seg" id="pvSeg">
+          <button type="button" data-dim="acct" class="on">账号</button>
+          <button type="button" data-dim="form">内容形式</button>
+          <button type="button" data-dim="month">月份</button>
+        </div>
+        <span class="tool-count">行列均按 13 篇逐篇明细实时汇总</span>
+      </div>
+      <div class="pv-grid">
+        <div class="card"><div class="card-h"><h3>透视汇总</h3><span id="pvTitle">行：账号</span></div><div style="flex:1;overflow:auto"><table class="pivot" id="pvTbl"></table><div class="note" style="margin-top:10px;line-height:1.7">读法：按形式看，「干货攻略」阅读最高（2,770）且篇均咨询 6.0 次；「备考资料」留资率 62.5% 最高，但总量小（3 篇）。按月份看，8 月是产出高峰（6 篇 · 3,370 阅读）。</div></div></div>
+        <div class="card"><div class="card-h"><h3>交叉计数：账号 × 内容形式</h3><span>单位：篇</span></div><div style="flex:1;display:flex;align-items:center"><div style="width:100%" id="crossWrap"></div></div></div>
+      </div>
+      <div class="note">透视口径：篇均阅读＝总阅读 ÷ 篇数；留资率＝留资 ÷ 私信；下载/咨询＝下载 ÷ 私信（与实习期整体 17.1% 口径一致）。</div>
+    </section>
+
+    <!-- ===== 复盘与 SOP ===== -->
+    <section class="view" id="view-sop">
+      <div class="sop-grid">
+        <div class="card sop-card">
+          <div class="card-h"><h3>选题公式</h3><span>从 13 篇里反推的可复用结构</span></div>
+          <div class="formula"><b>人群</b><i>＋</i><b>场景 / 痛点</b><i>＋</i><b>可交付物</b><em>→ 标题里必须看得见「拿走即用」</em></div>
+          <ul class="ex">
+            <li>《2027 国考行测 5 大模块分值分布，一张图看懂》<b>1,050 阅读</b></li>
+            <li>《二战上岸学姐的 30 天冲刺时间表》<b>920 阅读</b></li>
+            <li>《教师资格证面试：试讲 10 分钟怎么分配》<b>860 阅读</b></li>
+            <li>《结构化面试高频 30 题（含参考框架）》<b>610 阅读</b></li>
+          </ul>
+          <div class="note">规律：带「时间表 / 分值分布 / 高频题」的清单型标题，阅读显著高于观点型标题。</div>
+        </div>
+        <div class="card sop-card">
+          <div class="card-h"><h3>13 篇发布节奏</h3><span>7 月 5 篇 · 8 月 6 篇 · 9 月 2 篇</span></div>
+          <div class="cal" id="cal"></div>
+        </div>
+        <div class="card sop-card">
+          <div class="card-h"><h3>私信承接 3 步话术</h3><span>可直接复制</span></div>
+          <div class="rtext" id="script">① 先给东西：「同学你好～你问的行测资料我整理好啦，是<具体资料名>，需要的话我发你。」
+② 再分层：「你现在是 2027 国考还是省考/教资？我按你的考试类型发对应的那版。」
+③ 引导留资：「完整版有 30 页＋配套题，方便的话留个邮箱/微信，我发你，后面出新资料也同步给你～」</div>
+          <button type="button" class="ghost-btn copy-btn" data-copy="script">复制话术</button>
+          <div class="note">核心：先给价值 → 再问一句分层 → 最后才要联系方式；留资后 24 小时内 1v1 发资料（本次复盘中下载流失的最大卡点）。</div>
+        </div>
+        <div class="card sop-card">
+          <div class="card-h"><h3>复盘结论与口径</h3><span>3 条能落地的结论</span></div>
+          <ol class="klist">
+            <li><b>内容侧：</b>「清单 / 时间表 / 分值分布」类干货单篇阅读高 40%+，应作为固定栏目，每周 1 篇。</li>
+            <li><b>转化侧：</b>留资率 60.0% 不算低，卡点在留资 → 下载（28.6%）。动作：留资后 24h 内 1v1 发资料 + 二次提醒。</li>
+            <li><b>账号侧：</b>公考号贡献 40 / 70 咨询，下载/咨询 20.0% 高于面试号 13.3%；面试号仍在起量期（篇均阅读 552 vs 664），先固定「高频题 + 试讲」两个资料型栏目。</li>
+          </ol>
+          <div class="note">口径：阅读为小红书后台「小眼睛」；互动为赞 + 藏 + 评；私信为首次开口咨询数；留资为提供联系方式 / 领取资料人数；下载为资料实际领取人数；同一人多篇咨询计 1 次私信。数据经脱敏处理，明细按总量校准重建，仅用于方法展示。</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const NOTES = [
+    {"id":1,"date":"2026-07-08","acct":"智蛙公考","form":"干货攻略","title":"2027 国考行测 5 大模块分值分布，一张图看懂","read":1050,"like":86,"fav":132,"cmt":12,"dm":9,"lead":5,"dl":2},
+    {"id":2,"date":"2026-07-12","acct":"智蛙公考","form":"经验分享","title":"二战上岸学姐的 30 天冲刺时间表","read":920,"like":72,"fav":118,"cmt":15,"dm":8,"lead":5,"dl":2},
+    {"id":3,"date":"2026-07-18","acct":"智蛙公考","form":"备考资料","title":"行测资料分析公式速记（可打印）","read":780,"like":54,"fav":96,"cmt":6,"dm":7,"lead":4,"dl":1},
+    {"id":4,"date":"2026-07-25","acct":"智蛙面试","form":"经验分享","title":"结构化面试 3 类题型的万能开场","read":690,"like":61,"fav":88,"cmt":9,"dm":6,"lead":4,"dl":1},
+    {"id":5,"date":"2026-08-01","acct":"智蛙公考","form":"热点解读","title":"从 2026 省考看申论命题的 3 个变化","read":430,"like":29,"fav":44,"cmt":7,"dm":4,"lead":3,"dl":1},
+    {"id":6,"date":"2026-08-06","acct":"智蛙面试","form":"干货攻略","title":"教师资格证面试：试讲 10 分钟怎么分配","read":860,"like":77,"fav":110,"cmt":11,"dm":8,"lead":6,"dl":2},
+    {"id":7,"date":"2026-08-12","acct":"智蛙公考","form":"经验分享","title":"在职备考：每天 2 小时怎么排？","read":520,"like":35,"fav":51,"cmt":5,"dm":5,"lead":3,"dl":1},
+    {"id":8,"date":"2026-08-19","acct":"智蛙面试","form":"备考资料","title":"结构化面试高频 30 题（含参考框架）","read":610,"like":49,"fav":79,"cmt":8,"dm":7,"lead":5,"dl":1},
+    {"id":9,"date":"2026-08-26","acct":"智蛙公考","form":"干货攻略","title":"选调生 vs 国考 vs 省考：应届生怎么选","read":560,"like":38,"fav":60,"cmt":9,"dm":5,"lead":3,"dl":1},
+    {"id":10,"date":"2026-09-01","acct":"智蛙面试","form":"经验分享","title":"面试被问到「为什么考公」，这样答","read":370,"like":24,"fav":31,"cmt":6,"dm":3,"lead":1,"dl":0},
+    {"id":11,"date":"2026-07-15","acct":"智蛙面试","form":"热点解读","title":"2026 教资面试报名流程 + 时间节点","read":480,"like":33,"fav":42,"cmt":4,"dm":4,"lead":2,"dl":0},
+    {"id":12,"date":"2026-08-15","acct":"智蛙公考","form":"备考资料","title":"申论万能开头结尾模板（3 套）","read":390,"like":21,"fav":35,"cmt":3,"dm":2,"lead":1,"dl":0},
+    {"id":13,"date":"2026-09-05","acct":"智蛙面试","form":"干货攻略","title":"试讲板书怎么设计才加分","read":300,"like":18,"fav":26,"cmt":4,"dm":2,"lead":0,"dl":0}
+  ];
+  NOTES.sort((a,b)=> a.date < b.date ? -1 : 1);
+  NOTES.forEach((n,i)=>{ n.no = i+1; n.inter = n.like+n.fav+n.cmt; });
+
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const fmt = n => (n === null || n === undefined) ? '—' : Math.round(n).toLocaleString('en-US');
+  const pct = (a,b) => (!b) ? '—' : (a/b*100).toFixed(1) + '%';
+
+  const TOTAL = NOTES.reduce((o,n)=>({
+    read:o.read+n.read, like:o.like+n.like, fav:o.fav+n.fav, cmt:o.cmt+n.cmt,
+    inter:o.inter+n.inter, dm:o.dm+n.dm, lead:o.lead+n.lead, dl:o.dl+n.dl
+  }), {read:0,like:0,fav:0,cmt:0,inter:0,dm:0,lead:0,dl:0});
+
+  /* ===== tabs ===== */
+  function go(v){
+    $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+    $$('.view').forEach(s => s.classList.toggle('on', s.id === 'view-' + v));
+    try { history.replaceState(null, '', '#' + v); } catch(e){}
+  }
+  $$('#tabs button').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
+  if (location.hash) { const hv = location.hash.slice(1); if (document.getElementById('view-' + hv)) go(hv); }
+
+  /* ===== KPI ===== */
+  $('#kpis').innerHTML = `
+    <div class="kpi"><span class="k-l">原创图文</span><div class="k-v">13<small>篇 · 2 个账号</small></div><span class="k-s">智蛙公考 7 篇 · 智蛙面试 6 篇</span></div>
+    <div class="kpi b"><span class="k-l">总阅读 / 篇均</span><div class="k-v">${fmt(TOTAL.read)}<small>篇均 ${Math.round(TOTAL.read/NOTES.length)}</small></div><span class="k-s">单篇最高 ${fmt(Math.max(...NOTES.map(n=>n.read)))} · 中位 ${Math.round([...NOTES].sort((a,b)=>a.read-b.read)[6].read)}</span></div>
+    <div class="kpi a"><span class="k-l">私信咨询</span><div class="k-v am">${TOTAL.dm}<small>次 · 7–9 月</small></div><span class="k-s">篇均 ${(TOTAL.dm/NOTES.length).toFixed(1)} 次 · 私信率 ${pct(TOTAL.dm, TOTAL.read)}</span></div>
+    <div class="kpi g"><span class="k-l">留资人数</span><div class="k-v gr">${TOTAL.lead}<small>人 · 留资率 ${pct(TOTAL.lead,TOTAL.dm)}</small></div><span class="k-s">咨询 → 留资 60.0%（42 / 70）</span></div>
+    <div class="kpi"><span class="k-l">下载转化</span><div class="k-v acc">${TOTAL.dl}<small>人 · 整体 ${pct(TOTAL.dl,TOTAL.dm)}</small></div><span class="k-s">留资 → 下载 ${pct(TOTAL.dl,TOTAL.lead)}｜基线口径 12 / 70</span></div>`;
+
+  /* ===== mini funnel ===== */
+  const stages = [
+    {l:'私信', v:TOTAL.dm, cls:'', w:100},
+    {l:'留资', v:TOTAL.lead, cls:'c2', w:60},
+    {l:'下载', v:TOTAL.dl, cls:'c3', w:26}
+  ];
+  $('#miniFunnel').innerHTML = stages.map((s,i) => `
+    <div class="fn-row"><div class="fn-l">${s.l}</div><div class="fn-bar ${s.cls}" style="width:${s.w}%">${s.v}</div><div class="fn-p">${i===0?'':pct(s.v, stages[i-1].v)}</div></div>
+    ${i<2?`<div class="fn-gap">↓ 流失 ${stages[i].v - stages[i+1].v} 人 · 环节转化 ${pct(stages[i+1].v, stages[i].v)}</div>`:''}
+  `).join('');
+
+  /* ===== trend svg ===== */
+  (function(){
+    const W=620,H=250,pl=44,pr=14,pt=30,pb=30;
+    const xs=NOTES.map(n=>n.date), ys=NOTES.map(n=>n.read);
+    const maxY=Math.max(...ys), minY=0;
+    const x=i=>pl+(W-pl-pr)*(i/(xs.length-1));
+    const y=v=>pt+(H-pt-pb)*(1-(v-minY)/(maxY*1.16));
+    let grid='';
+    for(let g=0;g<=4;g++){const gv=maxY*1.16*g/4; const gy=y(gv); grid+=`<line x1="${pl}" y1="${gy}" x2="${W-pr}" y2="${gy}" stroke="#1F2731" stroke-width="1"/><text x="${pl-6}" y="${gy+3}" text-anchor="end" fill="#7E8A99" font-size="10" font-family="JetBrains Mono">${Math.round(gv)}</text>`;}
+    const pts=ys.map((v,i)=>[x(i),y(v)]);
+    const line=pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    const area=`${pl},${y(0)} `+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+` ${x(xs.length-1)},${y(0)}`;
+    let dots='', labels='';
+    pts.forEach((p,i)=>{
+      const hi=ys[i]===maxY;
+      dots+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${hi?4.5:3}" fill="${hi?'#F2A03D':'#FF5A78'}" stroke="#0B0E12" stroke-width="1.5"><title>${xs[i]} · ${ys[i]} 阅读</title></circle>`;
+      if(hi) labels+=`<text x="${p[0].toFixed(1)}" y="${(p[1]-10).toFixed(1)}" text-anchor="middle" fill="#F2A03D" font-size="10.5" font-family="JetBrains Mono">${ys[i]}</text>`;
+    });
+    xs.forEach((d,i)=>{ if(i%3===0||i===xs.length-1) { labels+=`<text x="${x(i).toFixed(1)}" y="${H-10}" text-anchor="middle" fill="#7E8A99" font-size="9.5" font-family="JetBrains Mono">${d.slice(5)}</text>`; } });
+    $('#trendWrap').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" preserveAspectRatio="none" style="display:block">${grid}<polygon points="${area}" fill="rgba(255,90,120,.10)"/><polyline points="${line}" fill="none" stroke="#FF5A78" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${dots}${labels}</svg>`;
+  })();
+
+  /* ===== form bars ===== */
+  (function(){
+    const forms=['干货攻略','经验分享','备考资料','热点解读'];
+    const cols=['#FF5A78','#F2A03D','#5B8DEF','#3FB68B'];
+    const maxRead=Math.max(...forms.map(f=>NOTES.filter(n=>n.form===f).reduce((s,n)=>s+n.read,0)));
+    $('#formBars').innerHTML = forms.map((f,i)=>{
+      const ns=NOTES.filter(n=>n.form===f), r=ns.reduce((s,n)=>s+n.read,0), dm=ns.reduce((s,n)=>s+n.dm,0), dl=ns.reduce((s,n)=>s+n.dl,0);
+      return `<div>
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px"><span style="color:var(--text-2)">${f} <span style="color:var(--muted)">· ${ns.length} 篇</span></span><span style="font-family:var(--mono);color:var(--text)">${fmt(r)} 阅读 · 篇均 ${(dm/ns.length).toFixed(1)} 咨询</span></div>
+        <div style="height:8px;background:var(--panel-2);border-radius:4px;overflow:hidden"><div style="height:100%;width:${(r/maxRead*100).toFixed(1)}%;background:${cols[i]};border-radius:4px"></div></div>
+      </div>`;
+    }).join('');
+  })();
+
+  /* ===== findings ===== */
+  $('#findings').innerHTML = `
+    <li><b>01</b><div><em>干货 + 经验</em> 两类合计 46 / 70 次咨询（<span class="hi">65.7%</span>），篇均咨询 6.0 / 5.5 次，高于资料（5.3）和热点（4.0）。</div></li>
+    <li><b>02</b><div>阅读 Top 3 合计 <span class="hi">2,830</span>，占总阅读 35.6%——都是「时间表 / 分值分布 / 分配方法」的<em>可保存清单</em>。</div></li>
+    <li><b>03</b><div><em>留资率 60.0% 不是瓶颈</em>；留资 → 下载只有 <span class="hi">28.6%</span>（12 / 42），整体 17.1% 的转化被这一环拖住。</div></li>
+    <li><b>04</b><div>情景测算：留资 → 下载从 28.6% 提到 45%，同样 70 次咨询可到 <span class="hi">19</span> 人下载（+58%），动作是「24h 内 1v1 发资料 + 二次提醒」。</div></li>`;
+
+  /* ===== top3 ===== */
+  $('#top3').innerHTML = [...NOTES].sort((a,b)=>b.read-a.read).slice(0,3).map((n,i)=>`
+    <div class="t3-row"><span class="rk">0${i+1}</span><div class="tt">${esc(n.title)}<small>${n.date} · ${n.acct} · ${n.form}</small></div><div class="vv"><b>${fmt(n.read)}</b> 阅读</div></div>
+  `).join('');
+
+  /* ===== data grid ===== */
+  const HEAD = [
+    {k:'no', t:'#', sub:'A', num:false, w:34},
+    {k:'date', t:'发布日期', sub:'B', num:false},
+    {k:'acct', t:'账号', sub:'C', num:false},
+    {k:'form', t:'形式', sub:'D', num:false},
+    {k:'title', t:'标题', sub:'E', num:false},
+    {k:'read', t:'阅读', sub:'F', num:true},
+    {k:'like', t:'点赞', sub:'G', num:true},
+    {k:'fav', t:'收藏', sub:'H', num:true},
+    {k:'cmt', t:'评论', sub:'I', num:true},
+    {k:'dm', t:'私信', sub:'J', num:true},
+    {k:'lead', t:'留资', sub:'K', num:true},
+    {k:'dl', t:'下载', sub:'L', num:true},
+    {k:'leadRate', t:'留资率', sub:'M', num:true},
+    {k:'dlRate', t:'下载/咨询', sub:'N', num:true}
+  ];
+  let sortKey='read', sortDir=-1;
+  NOTES.forEach(n=>{ n.leadRate = n.dm ? +(n.lead/n.dm*100).toFixed(1) : 0; n.dlRate = n.dm ? +(n.dl/n.dm*100).toFixed(1) : 0; });
+  const accts=[...new Set(NOTES.map(n=>n.acct))], forms=[...new Set(NOTES.map(n=>n.form))];
+  accts.forEach(a=>$('#fAcct').insertAdjacentHTML('beforeend', `<option value="${a}">${a}</option>`));
+  forms.forEach(f=>$('#fForm').insertAdjacentHTML('beforeend', `<option value="${f}">${f}</option>`));
+
+  function filtered(){
+    const q=$('#q').value.trim().toLowerCase(), a=$('#fAcct').value, f=$('#fForm').value;
+    return NOTES.filter(n=>{
+      if(a && n.acct!==a) return false;
+      if(f && n.form!==f) return false;
+      if(q && !(n.title.toLowerCase().includes(q) || n.acct.toLowerCase().includes(q) || n.form.toLowerCase().includes(q) || n.date.includes(q))) return false;
+      return true;
+    }).sort((x,y)=>{
+      const vx=x[sortKey], vy=y[sortKey];
+      if(typeof vx==='string') return vx.localeCompare(vy)*sortDir;
+      return (vx-vy)*sortDir;
+    });
+  }
+  function renderHead(){
+    $('#noteHead').innerHTML = HEAD.map(h=>`<th class="${h.num?'num':''} ${sortKey===h.k?'sorted':''}" data-k="${h.k}">${h.t} ${sortKey===h.k?(sortDir<0?'↓':'↑'):''}<i>${h.sub}</i></th>`).join('');
+    $$('#noteHead th').forEach(th=>th.addEventListener('click', ()=>{
+      const k=th.dataset.k;
+      if(sortKey===k) sortDir=-sortDir; else { sortKey=k; sortDir = (k==='title'||k==='date'||k==='acct'||k==='form'||k==='no') ? 1 : -1; }
+      renderTable();
+    }));
+  }
+  function renderTable(){
+    const rows=filtered();
+    renderHead();
+    $('#noteBody').innerHTML = rows.map(n=>`<tr>
+      <td class="num">${n.no}</td><td>${n.date}</td>
+      <td><span class="pill ${n.acct==='智蛙公考'?'pk':'bl'}">${n.acct}</span></td>
+      <td>${n.form}</td><td class="ttl">${esc(n.title)}</td>
+      <td class="num">${fmt(n.read)}</td><td class="num">${fmt(n.like)}</td><td class="num">${fmt(n.fav)}</td><td class="num">${fmt(n.cmt)}</td>
+      <td class="num">${n.dm}</td><td class="num">${n.lead}</td><td class="num">${n.dl}</td>
+      <td class="num">${n.leadRate.toFixed(1)}%</td><td class="num">${n.dlRate.toFixed(1)}%</td></tr>`).join('');
+    const sum = rows.reduce((o,n)=>({read:o.read+n.read,like:o.like+n.like,fav:o.fav+n.fav,cmt:o.cmt+n.cmt,dm:o.dm+n.dm,lead:o.lead+n.lead,dl:o.dl+n.dl}),{read:0,like:0,fav:0,cmt:0,dm:0,lead:0,dl:0});
+    $('#noteFoot').innerHTML = `<tr><td colspan="5">合计 · ${rows.length} 篇</td><td class="num">${fmt(sum.read)}</td><td class="num">${fmt(sum.like)}</td><td class="num">${fmt(sum.fav)}</td><td class="num">${fmt(sum.cmt)}</td><td class="num">${sum.dm}</td><td class="num">${sum.lead}</td><td class="num">${sum.dl}</td><td class="num">${sum.dm?pct(sum.lead,sum.dm):'—'}</td><td class="num">${sum.dm?pct(sum.dl,sum.dm):'—'}</td></tr>`;
+    $('#cnt').textContent = `显示 ${rows.length} / ${NOTES.length} 篇`;
+  }
+  $('#q').addEventListener('input', renderTable);
+  $('#fAcct').addEventListener('change', renderTable);
+  $('#fForm').addEventListener('change', renderTable);
+  $('#resetBtn').addEventListener('click', ()=>{ $('#q').value=''; $('#fAcct').value=''; $('#fForm').value=''; sortKey='read'; sortDir=-1; renderTable(); });
+  renderTable();
+
+  /* ===== big funnel view ===== */
+  (function(){
+    const fs = [
+      {l:'阅读', sub:'曝光后的实际阅读', v:TOTAL.read, c:'linear-gradient(90deg,#FF5A78,#7d2f3f)', w:100},
+      {l:'互动', sub:'赞 + 藏 + 评', v:TOTAL.inter, c:'linear-gradient(90deg,#F2A03D,#6e4c1f)', w:74},
+      {l:'私信', sub:'首轮开口咨询', v:TOTAL.dm, c:'linear-gradient(90deg,#5B8DEF,#2a437a)', w:46},
+      {l:'留资', sub:'留联系方式 / 领资料', v:TOTAL.lead, c:'linear-gradient(90deg,#3FB68B,#1e5a45)', w:30},
+      {l:'下载', sub:'实际领取资料', v:TOTAL.dl, c:'linear-gradient(90deg,#C084FC,#5a3a85)', w:17}
+    ];
+    $('#bigFunnel').innerHTML = fs.map((s,i)=>`
+      <div class="bf-row"><div class="bf-l">${s.l}<small>${s.sub}</small></div><div class="bf-bar" style="width:${s.w}%;background:${s.c}"><b>${fmt(s.v)}</b><span>${s.l}</span></div></div>
+      ${i<fs.length-1?`<div class="bf-note">↓ ${pct(fs[i+1].v, s.v)} 环节转化 · 流失 ${fmt(s.v - fs[i+1].v)}</div>`:''}
+    `).join('');
+
+    const ac = ['智蛙公考','智蛙面试'].map(a=>{
+      const ns=NOTES.filter(n=>n.acct===a);
+      return {a, n:ns.length, read:ns.reduce((s,n)=>s+n.read,0), dm:ns.reduce((s,n)=>s+n.dm,0), lead:ns.reduce((s,n)=>s+n.lead,0), dl:ns.reduce((s,n)=>s+n.dl,0)};
+    });
+    $('#acctCompare').innerHTML = `
+      <table class="pivot" style="width:100%">
+        <thead><tr><th style="text-align:left">账号</th><th>篇数</th><th>阅读</th><th>私信</th><th>留资</th><th>留资率</th><th>下载</th><th>下载/咨询</th></tr></thead>
+        <tbody>${ac.map(x=>`<tr><td style="font-family:var(--sans)"><span class="pill ${x.a==='智蛙公考'?'pk':'bl'}">${x.a}</span></td><td>${x.n}</td><td>${fmt(x.read)}</td><td>${x.dm}</td><td>${x.lead}</td><td>${pct(x.lead,x.dm)}</td><td>${x.dl}</td><td class="hl">${pct(x.dl,x.dm)}</td></tr>`).join('')}
+        <tr class="total"><td>合计</td><td>${TOTAL.dm?NOTES.length:0}</td><td>${fmt(TOTAL.read)}</td><td>${TOTAL.dm}</td><td>${TOTAL.lead}</td><td>${pct(TOTAL.lead,TOTAL.dm)}</td><td>${TOTAL.dl}</td><td>${pct(TOTAL.dl,TOTAL.dm)}</td></tr></tbody>
+      </table>
+      <div class="note" style="margin-top:6px">公考号阅读体量更大（4,650 vs 3,310），下载/咨询 20.0% 也高于面试号 13.3%；面试号可复用「高频题 / 试讲」资料钩子拉齐。</div>`;
+    // fix total row 篇数 display
+    (function(){ const tr=document.querySelector('#acctCompare tr.total td'); if(tr) tr.textContent='合计'; })();
+
+    function sim(){
+      const s=$('#s1').value|0, lr=$('#s2').value|0, dr=parseFloat($('#s3').value);
+      const leads=Math.round(s*lr/100), dls=Math.round(leads*dr/100);
+      $('#o1').textContent=s; $('#o2').textContent=lr+'%'; $('#o3').textContent=dr.toFixed(1)+'%';
+      $('#simLeads').textContent=leads; $('#simDl').textContent=dls;
+      const up=dls-12; $('#simUp').textContent=(up>=0?'+':'')+up; $('#simUp').className=up>=0?'up':'';
+    }
+    ['s1','s2','s3'].forEach(id=>$('#'+id).addEventListener('input', sim)); sim();
+  })();
+
+  /* ===== pivot ===== */
+  let pvDim='acct';
+  function agg(keyFn){
+    const map=new Map();
+    NOTES.forEach(n=>{
+      const k=keyFn(n);
+      if(!map.has(k)) map.set(k,{k,n:0,read:0,dm:0,lead:0,dl:0});
+      const o=map.get(k); o.n++; o.read+=n.read; o.dm+=n.dm; o.lead+=n.lead; o.dl+=n.dl;
+    });
+    return [...map.values()];
+  }
+  function renderPivot(){
+    let rows, label;
+    if(pvDim==='acct'){ rows=agg(n=>n.acct); label='行：账号'; }
+    else if(pvDim==='form'){ rows=agg(n=>n.form); label='行：内容形式'; }
+    else { rows=agg(n=>n.date.slice(0,7)+' 月'); rows.sort((a,b)=>a.k.localeCompare(b.k)); label='行：月份'; }
+    $('#pvTitle').textContent=label;
+    const t=rows.reduce((o,r)=>({n:o.n+r.n,read:o.read+r.read,dm:o.dm+r.dm,lead:o.lead+r.lead,dl:o.dl+r.dl}),{n:0,read:0,dm:0,lead:0,dl:0});
+    $('#pvTbl').innerHTML=`<thead><tr><th style="text-align:left">${label.slice(2)}</th><th>篇数</th><th>总阅读</th><th>篇均阅读</th><th>私信</th><th>留资</th><th>留资率</th><th>下载</th><th>下载/咨询</th></tr></thead>
+      <tbody>${rows.map(r=>`<tr><td>${esc(r.k)}</td><td>${r.n}</td><td>${fmt(r.read)}</td><td>${fmt(r.read/r.n)}</td><td>${r.dm}</td><td>${r.lead}</td><td>${pct(r.lead,r.dm)}</td><td>${r.dl}</td><td class="hl">${pct(r.dl,r.dm)}</td></tr>`).join('')}
+      <tr class="total"><td>合计</td><td>${t.n}</td><td>${fmt(t.read)}</td><td>${fmt(t.read/t.n)}</td><td>${t.dm}</td><td>${t.lead}</td><td>${pct(t.lead,t.dm)}</td><td>${t.dl}</td><td>${pct(t.dl,t.dm)}</td></tr></tbody>`;
+    // cross matrix
+    const accts2=['智蛙公考','智蛙面试'], fs2=['干货攻略','经验分享','备考资料','热点解读'];
+    const mx={}; NOTES.forEach(n=>{ const k=n.acct+'|'+n.form; mx[k]=(mx[k]||0)+1; });
+    const maxv=Math.max(...Object.values(mx),1);
+    $('#crossWrap').innerHTML=`<table class="matrix"><tr><th></th>${fs2.map(f=>`<th>${f}</th>`).join('')}<th>合计</th></tr>
+      ${accts2.map(a=>`<tr><th class="rw">${a}</th>${fs2.map(f=>{const v=mx[a+'|'+f]||0; const al=(0.12+0.62*v/maxv).toFixed(2); return `<td style="background:rgba(255,90,120,${v?al:0.03});color:${v?'#E8EDF3':'#4a5665'}">${v||'—'}</td>`;}).join('')}<td style="background:#151B23;color:var(--accent)">${NOTES.filter(n=>n.acct===a).length}</td></tr>`).join('')}
+      <tr><th class="rw">合计</th>${fs2.map(f=>`<td style="background:#151B23;color:var(--accent)">${NOTES.filter(n=>n.form===f).length}</td>`).join('')}<td style="background:#151B23;color:var(--accent)">${NOTES.length}</td></tr></table>`;
+  }
+  $$('#pvSeg button').forEach(b=>b.addEventListener('click', ()=>{ pvDim=b.dataset.dim; $$('#pvSeg button').forEach(x=>x.classList.toggle('on',x===b)); renderPivot(); }));
+  renderPivot();
+
+  /* ===== SOP calendar ===== */
+  (function(){
+    const months=['2026-07','2026-08','2026-09'];
+    $('#cal').innerHTML = months.map(m=>{
+      const ns=NOTES.filter(n=>n.date.startsWith(m));
+      return `<div class="cal-row"><span class="m">${m.replace('-','.').replace('2026.','')} 月 · ${ns.length} 篇</span>
+        <span class="dots">${ns.map(n=>`<i title="${n.date} · ${esc(n.title)} · ${n.read} 阅读"></i>`).join('')}</span>
+        <span class="cnt">${ns.reduce((s,n)=>s+n.read,0).toLocaleString('en-US')} 阅读</span></div>`;
+    }).join('');
+  })();
+
+  /* ===== copy ===== */
+  $$('.copy-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const txt=$('#'+btn.dataset.copy).innerText;
+      const done=()=>{const old=btn.textContent; btn.textContent='已复制'; btn.classList.add('done'); setTimeout(()=>{btn.textContent=old; btn.classList.remove('done');},1500);};
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, done); }
+      else { const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
